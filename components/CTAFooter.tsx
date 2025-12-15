@@ -22,19 +22,19 @@ export default function CTAFooter() {
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-gradient-to-br from-accent-gold/20 to-transparent blur-3xl animate-[pulse_6s_ease-in-out_infinite]" />
         {/* Rotating radial glow (simulates the goldenGlow from css) */}
-         <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[radial-gradient(circle,_rgba(255,193,7,0.15)_0%,_transparent_70%)] animate-[spin_20s_linear_infinite]" />
+        <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[radial-gradient(circle,_rgba(255,193,7,0.15)_0%,_transparent_70%)] animate-[spin_20s_linear_infinite]" />
       </div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          
           {/* --- CTA Text Content --- */}
           <div className="text-center lg:text-left">
             <h2 className="font-heading text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               Ready to Transform Your Smile?
             </h2>
             <p className="text-xl text-white/90 mb-10 max-w-xl mx-auto lg:mx-0">
-              Book your appointment today and experience the #1 dental care in town
+              Book your appointment today and experience the #1 dental care in
+              town
             </p>
             <button
               onClick={scrollToContact}
@@ -47,7 +47,6 @@ export default function CTAFooter() {
 
           {/* --- Contact Info Grid --- */}
           <div className="grid gap-6">
-            
             {/* Phone Card */}
             <div className="flex items-center gap-5 bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition-all duration-300 group">
               <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center text-white group-hover:bg-white group-hover:text-primary-blue transition-colors">
@@ -56,10 +55,10 @@ export default function CTAFooter() {
               <div>
                 <h4 className="font-bold text-white text-lg mb-1">Call Us</h4>
                 <a
-                  href="tel:+1234567890"
+                  href="tel:+9818331692"
                   className="text-white/90 hover:text-white transition-colors font-medium"
                 >
-                  +1 (234) 567-890
+                  +91 981-833-1692
                 </a>
               </div>
             </div>
@@ -75,7 +74,7 @@ export default function CTAFooter() {
                   href="mailto:info@madandental.com"
                   className="text-white/90 hover:text-white transition-colors font-medium"
                 >
-                  info@madandental.com
+                  dramitgup1974@gmail.com
                 </a>
               </div>
             </div>
@@ -88,11 +87,10 @@ export default function CTAFooter() {
               <div>
                 <h4 className="font-bold text-white text-lg mb-1">Visit Us</h4>
                 <p className="text-white/90 font-medium">
-                  123 Dental Street, City, State 12345
+                  K-35-B, Feroze Gandhi Rd, Lajpat Nagar II, New Delhi - 110024
                 </p>
               </div>
             </div>
-
           </div>
         </div>
       </div>

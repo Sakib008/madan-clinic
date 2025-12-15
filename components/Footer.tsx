@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { 
-  Facebook, 
-  Instagram, 
-  Twitter, 
-  Linkedin, 
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Linkedin,
   Phone,
   Clock,
   MapPin,
-  Mail
+  Mail,
 } from "lucide-react";
 import Image from "next/image";
 
@@ -18,27 +18,26 @@ export default function Footer() {
     <>
       <footer className="bg-slate-900 text-white py-20 border-t border-slate-800">
         <div className="container mx-auto px-4">
-          
           {/* --- Top Footer Grid --- */}
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-            
             {/* 1. Brand Section */}
             <div>
               <div className="flex items-center gap-3 mb-6">
                 {/* Logo Icon */}
                 <div className="relative w-12 h-12 bg-white rounded-xl flex items-center justify-center text-slate-900 shadow-lg shadow-sky-500/20">
-                <Image src="/logo1.png" alt="Logo" width={40} height={40} />
+                  <Image src="/logo1.png" alt="Logo" width={40} height={40} />
                 </div>
-                
+
                 <span className="font-heading text-2xl font-bold tracking-tight">
                   Madan<span className="text-sky-500">Dental</span>
                 </span>
               </div>
-              
+
               <p className="text-slate-400 mb-8 leading-relaxed text-sm">
-                Experience world-class dental care where advanced technology meets luxury comfort. Your smile deserves the best.
+                Experience world-class dental care where advanced technology
+                meets luxury comfort. Your smile deserves the best.
               </p>
-              
+
               {/* Social Links */}
               <div className="flex gap-3">
                 {[
@@ -94,18 +93,30 @@ export default function Footer() {
               <ul className="space-y-4 text-sm">
                 <li className="flex gap-3 text-slate-400">
                   <MapPin className="w-5 h-5 text-sky-500 shrink-0" />
-                  <span>123 Dental Street, Suite 101<br />City, State 12345</span>
+                  <span>
+                    K-35-B, Feroze Gandhi Rd,
+                    <br />
+                    Lajpat Nagar II,
+                    <br />
+                    New Delhi - 110024
+                  </span>
                 </li>
                 <li className="flex gap-3 text-slate-400">
                   <Phone className="w-5 h-5 text-sky-500 shrink-0" />
-                  <a href="tel:+1234567890" className="hover:text-white transition-colors">
-                    +1 (234) 567-890
+                  <a
+                    href="tel:+1234567890"
+                    className="hover:text-white transition-colors"
+                  >
+                    +91 981-833-1692
                   </a>
                 </li>
                 <li className="flex gap-3 text-slate-400">
                   <Mail className="w-5 h-5 text-sky-500 shrink-0" />
-                  <a href="mailto:info@madandental.com" className="hover:text-white transition-colors">
-                    info@madandental.com
+                  <a
+                    href="mailto:info@madandental.com"
+                    className="hover:text-white transition-colors"
+                  >
+                    dramitgup1974@gmail.com
                   </a>
                 </li>
               </ul>
@@ -120,21 +131,23 @@ export default function Footer() {
               <ul className="space-y-3 text-sm">
                 <li className="flex justify-between items-center text-slate-400 border-b border-slate-800 pb-2">
                   <span className="flex items-center gap-2">
-                     <Clock className="w-4 h-4 text-slate-600" /> Mon - Fri
+                    <Clock className="w-4 h-4 text-slate-600" /> Mon - Fri
                   </span>
                   <span className="text-white font-medium">9:00 - 6:00</span>
                 </li>
                 <li className="flex justify-between items-center text-slate-400 border-b border-slate-800 pb-2">
                   <span className="flex items-center gap-2">
-                     <Clock className="w-4 h-4 text-slate-600" /> Saturday
+                    <Clock className="w-4 h-4 text-slate-600" /> Saturday
                   </span>
                   <span className="text-white font-medium">10:00 - 4:00</span>
                 </li>
                 <li className="flex justify-between items-center text-slate-400">
                   <span className="flex items-center gap-2">
-                     <Clock className="w-4 h-4 text-slate-600" /> Sunday
+                    <Clock className="w-4 h-4 text-slate-600" /> Sunday
                   </span>
-                  <span className="text-rose-400 font-medium bg-rose-400/10 px-2 py-0.5 rounded text-xs">Closed</span>
+                  <span className="text-rose-400 font-medium bg-rose-400/10 px-2 py-0.5 rounded text-xs">
+                    Closed
+                  </span>
                 </li>
               </ul>
             </div>
@@ -143,9 +156,10 @@ export default function Footer() {
           {/* --- Footer Bottom --- */}
           <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-slate-500 text-sm text-center md:text-left">
-              &copy; {new Date().getFullYear()} Madan Dental. Designed with ❤️ by <span className="text-white">Skylence Designs</span>.
+              &copy; {new Date().getFullYear()} Madan Dental. Designed with ❤️
+              by <span className="text-white">Skylence Designs</span>.
             </p>
-            
+
             <div className="flex items-center gap-6 text-sm">
               <Link
                 href="#"
