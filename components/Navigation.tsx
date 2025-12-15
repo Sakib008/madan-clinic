@@ -1,35 +1,20 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils"; // Make sure you have clsx/tailwind-merge installed
+import { useState, useEffect } from "react";
+import { Menu, X, Phone, Calendar, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeHover, setActiveHover] = useState<string | null>(null);
 
-  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-      
-      // Optional: Update active section logic here
-      const sections = ["home", "about", "services", "testimonials", "contact"];
-      const scrollPosition = window.scrollY + 150;
-      
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+      setIsScrolled(window.scrollY > 20);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -46,207 +31,150 @@ export default function Navigation() {
     }
   };
 
+  const navLinks = [
+    { id: "home", label: "Home" },
+    { id: "services", label: "Treatments" },
+    { id: "about", label: "About Us" },
+    { id: "testimonials", label: "Reviews" },
+  ];
+
   return (
     <>
-      {/* Navbar Container */}
+      {/* --- Main Navigation Bar --- */}
       <header
         className={cn(
-          // Base Layout & Position
-          "fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-400 ease-in-out",
-          // Width & Shape
-          "w-[calc(100%-40px)] max-w-[1200px] rounded-full border",
-          // Glassmorphism (Replaces your .navbar CSS)
-          "bg-white/95 backdrop-blur-xl border-white/80 shadow-lg",
-          
-          // Scroll State Variants
-          isScrolled 
-            ? "top-3 py-3 px-8 shadow-xl bg-white/98" 
-            : "top-5 py-4 px-10"
+          "fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-out",
+          isScrolled ? "w-[90%] max-w-[1000px]" : "w-[95%] max-w-[1200px]"
         )}
       >
-        <nav className="flex items-center justify-between">
-          
-          {/* --- Logo Section --- */}
-          <div className="shrink-0 z-50">
-            <button
-              onClick={() => scrollToSection("home")}
-              className="flex items-center gap-3 group"
-            >
-              {/* Logo Icon */}
-              <div className="relative w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl transition-transform duration-300 group-hover:scale-105 bg-gradient-to-r from-primary-blue to-primary-blue-dark shadow-md">
-                <i className="fas fa-tooth"></i>
-                
-                {/* The "1" Badge with Animation */}
-                <span className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shadow-md text-white bg-gradient-to-r from-accent-gold to-accent-gold-dark animate-[slideUp_0.6s_ease-out_0.3s_both]">
-                  1
-                </span>
-              </div>
-              
-              {/* Logo Text */}
-              <span className="text-xl font-bold text-text-dark font-heading hidden sm:block">
-                Madan Dental
-              </span>
-            </button>
-          </div>
+        <div
+          className={cn(
+            "relative flex items-center justify-between px-6 py-3 rounded-full border transition-all duration-300",
+            // Glass Effect with a subtle warm tint (pinkish-white)
+            "bg-white/80 backdrop-blur-xl shadow-lg shadow-yellow-500/10 border-white/60",
+            isScrolled && "bg-white/95 shadow-xl py-2.5"
+          )}
+        >
+          {/* Logo with Brand Colors */}
+          <button
+            onClick={() => scrollToSection("home")}
+            className="flex items-center gap-3 group shrink-0"
+          >
+            <div className="relative rounded-xl flex items-center justify-center text-white shadow-sky-200 shadow-md transition-transform group-hover:scale-105 border border-white/50">
+              <Image src="/logo1.png" alt="Logo" width={40} height={40} />
+            </div>
+            <span className="font-heading font-bold text-lg text-gray-800 tracking-tight hidden sm:block">
+              Madan<span className="text-sky-500">Dental</span>
+            </span>
+          </button>
 
-          {/* --- Desktop Navigation --- */}
-          <div className="hidden lg:flex items-center gap-8">
-            
-            {/* Call Us Link */}
+          {/* Desktop Menu - Warm/Pinkish Hover Effect */}
+          <nav className="hidden lg:flex items-center gap-1 bg-rose-50/50 p-1 rounded-full border border-rose-100/50">
+            {navLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => scrollToSection(link.id)}
+                onMouseEnter={() => setActiveHover(link.id)}
+                onMouseLeave={() => setActiveHover(null)}
+                className="relative px-5 py-2 text-sm font-medium text-gray-600 transition-colors hover:text-yellow-600"
+              >
+                {activeHover === link.id && (
+                  <motion.div
+                    layoutId="nav-hover"
+                    // Golden/Yellow tint for hover background
+                    className="absolute inset-0 bg-white rounded-full shadow-sm border border-yellow-100"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">{link.label}</span>
+              </button>
+            ))}
+          </nav>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-3">
             <a
               href="tel:+1234567890"
-              className="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-primary-blue transition-colors group"
+              className="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-sky-50 text-sky-500 hover:bg-sky-100 transition-colors border border-sky-100"
             >
-              <span className="bg-primary-blue/10 p-2 rounded-full group-hover:bg-primary-blue/20 transition-colors">
-                <Phone className="w-4 h-4 text-primary-blue" />
-              </span>
-              <span>Call Us</span>
+              <Phone className="w-4 h-4" />
             </a>
 
-            {/* Menu Items */}
-            <ul className="flex items-center gap-8 text-sm font-medium text-gray-700">
-              <li>
-                <button
-                  onClick={() => scrollToSection("home")}
-                  className={cn(
-                    "relative py-2 hover:text-primary-blue transition-colors",
-                    // Underline animation logic
-                    "after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-gradient-to-r after:from-accent-gold after:to-accent-gold-dark after:transition-all after:duration-300",
-                    activeSection === "home" ? "text-primary-blue after:w-full" : "after:w-0 hover:after:w-full"
-                  )}
-                >
-                  Home
-                </button>
-              </li>
-
-              {/* Dropdown: Services */}
-              <li className="relative group">
-                <button className="flex items-center gap-1 py-2 hover:text-primary-blue transition-colors">
-                  Services <ChevronDown className="w-3 h-3 transition-transform group-hover:rotate-180" />
-                </button>
-                
-                {/* Dropdown Panel */}
-                <div className="absolute top-full left-1/2 -translate-x-1/2 w-56 pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-                  <div className="bg-white border border-gray-100 shadow-xl rounded-2xl overflow-hidden p-1">
-                    <button onClick={() => scrollToSection("services")} className="block w-full text-left px-4 py-2.5 text-sm hover:bg-primary-blue/5 hover:text-primary-blue rounded-xl transition-colors">
-                      Cosmetic Dentistry
-                    </button>
-                    <button onClick={() => scrollToSection("services")} className="block w-full text-left px-4 py-2.5 text-sm hover:bg-primary-blue/5 hover:text-primary-blue rounded-xl transition-colors">
-                      Dental Implants
-                    </button>
-                    <button onClick={() => scrollToSection("services")} className="block w-full text-left px-4 py-2.5 text-sm hover:bg-primary-blue/5 hover:text-primary-blue rounded-xl transition-colors">
-                      Preventive Care
-                    </button>
-                  </div>
-                </div>
-              </li>
-
-              <li>
-                <button
-                  onClick={() => scrollToSection("about")}
-                  className={cn(
-                    "relative py-2 hover:text-primary-blue transition-colors",
-                    "after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-gradient-to-r after:from-accent-gold after:to-accent-gold-dark after:transition-all after:duration-300",
-                    activeSection === "about" ? "text-primary-blue after:w-full" : "after:w-0 hover:after:w-full"
-                  )}
-                >
-                  About
-                </button>
-              </li>
-
-              <li>
-                <button
-                  onClick={() => scrollToSection("contact")}
-                   className={cn(
-                    "relative py-2 hover:text-primary-blue transition-colors",
-                    "after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-gradient-to-r after:from-accent-gold after:to-accent-gold-dark after:transition-all after:duration-300",
-                    activeSection === "contact" ? "text-primary-blue after:w-full" : "after:w-0 hover:after:w-full"
-                  )}
-                >
-                  Contact
-                </button>
-              </li>
-            </ul>
-
-            {/* CTA Button */}
+            {/* CTA Button - Golden Yellow Gradient */}
             <button
               onClick={() => scrollToSection("contact")}
-              className="bg-gradient-to-r from-accent-gold to-accent-gold-dark text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
+              className="hidden sm:flex items-center gap-2 bg-gradient-to-r from-yellow-400 to-yellow-500 text-white px-6 py-2.5 rounded-full text-sm font-bold hover:shadow-lg hover:shadow-yellow-400/30 transition-all hover:scale-105 active:scale-95"
             >
-              Schedule Now
+              <Calendar className="w-4 h-4" />
+              <span>Book Now</span>
+            </button>
+
+            {/* Mobile Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="lg:hidden p-2 text-gray-600 hover:bg-rose-50 rounded-full"
+            >
+              <Menu className="w-6 h-6 text-yellow-500" />
             </button>
           </div>
-
-          {/* --- Mobile Toggle --- */}
-          <button
-            className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open Menu"
-          >
-            <Menu className="w-6 h-6 text-primary-blue" />
-          </button>
-        </nav>
+        </div>
       </header>
 
-      {/* --- Mobile Offcanvas Menu --- */}
-      {/* Backdrop */}
-      <div
-        className={cn(
-          "fixed inset-0 z-[60] bg-black/40 backdrop-blur-sm lg:hidden transition-all duration-300",
-          mobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        )}
-        onClick={() => setMobileMenuOpen(false)}
-      />
-
-      {/* Drawer */}
-      <div
-        className={cn(
-          "fixed top-0 right-0 z-[61] h-full w-[300px] bg-white shadow-2xl transition-transform duration-300 ease-out flex flex-col",
-          mobileMenuOpen ? "translate-x-0" : "translate-x-full"
-        )}
-      >
-        {/* Mobile Header */}
-        <div className="p-5 border-b flex justify-between items-center bg-gradient-to-r from-primary-blue to-primary-blue-dark text-white">
-          <span className="font-bold text-lg font-heading">Menu</span>
-          <button
-            onClick={() => setMobileMenuOpen(false)}
-            className="p-2 hover:bg-white/20 rounded-full transition-colors"
+      {/* --- Mobile Overlay Menu (Warm Theme) --- */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] bg-white/95 backdrop-blur-xl flex flex-col"
           >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+            {/* Mobile Header */}
+            <div className="flex items-center justify-between p-6 border-b border-rose-100">
+              <span className="text-xl font-bold text-gray-800">Menu</span>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-2 bg-rose-50 rounded-full hover:bg-rose-100 transition-colors"
+              >
+                <X className="w-6 h-6 text-rose-400" />
+              </button>
+            </div>
 
-        {/* Mobile Links */}
-        <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
-          <button onClick={() => scrollToSection("home")} className="text-left text-lg font-medium text-gray-800 hover:text-primary-blue">Home</button>
-          
-          <div className="pl-4 border-l-2 border-gray-100 flex flex-col gap-3">
-            <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">Services</span>
-            <button onClick={() => scrollToSection("services")} className="text-left text-gray-600 hover:text-primary-blue">Cosmetic Dentistry</button>
-            <button onClick={() => scrollToSection("services")} className="text-left text-gray-600 hover:text-primary-blue">Dental Implants</button>
-          </div>
+            {/* Mobile Links List */}
+            <div className="flex-1 flex flex-col justify-center px-8 gap-6 bg-gradient-to-b from-white to-rose-50/30">
+              {navLinks.map((link, index) => (
+                <motion.button
+                  key={link.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  onClick={() => scrollToSection(link.id)}
+                  className="flex items-center justify-between text-3xl font-bold text-gray-800 hover:text-yellow-500 transition-colors group"
+                >
+                  {link.label}
+                  <ArrowRight className="w-6 h-6 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-yellow-500" />
+                </motion.button>
+              ))}
+            </div>
 
-          <button onClick={() => scrollToSection("about")} className="text-left text-lg font-medium text-gray-800 hover:text-primary-blue">About</button>
-          <button onClick={() => scrollToSection("contact")} className="text-left text-lg font-medium text-gray-800 hover:text-primary-blue">Contact</button>
-
-          <div className="mt-auto pt-6 border-t border-gray-100">
-            <a href="tel:+1234567890" className="flex items-center gap-3 text-primary-blue font-bold text-lg justify-center">
-              <Phone className="w-5 h-5" />
-              (123) 456-7890
-            </a>
-          </div>
-        </div>
-
-        {/* Mobile CTA */}
-        <div className="p-6 border-t">
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="block w-full text-center bg-gradient-to-r from-accent-gold to-accent-gold-dark text-white font-bold py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95"
-          >
-            Schedule Appointment
-          </button>
-        </div>
-      </div>
+            {/* Mobile Footer Actions */}
+            <div className="p-8 bg-white border-t border-rose-100">
+              <button
+                onClick={() => scrollToSection("contact")}
+                className="w-full bg-gradient-to-r from-sky-400 to-sky-500 text-white py-4 rounded-xl text-lg font-bold shadow-lg shadow-sky-400/30 mb-4"
+              >
+                Book Appointment
+              </button>
+              <p className="text-center text-rose-300 text-sm font-medium">
+                Advanced Dental Care Center
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }
