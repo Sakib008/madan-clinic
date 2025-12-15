@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import Image from "next/image";
 import {
   Smile,
   Ambulance,
@@ -10,45 +11,56 @@ import {
   Stethoscope,
   Activity,
   Baby,
-  Check
+  Check,
+  ArrowUpRight,
 } from "lucide-react";
 
 const services = [
   {
-    icon: Smile, // Lucide icon component
+    icon: Smile,
     title: "Cosmetic Dentistry",
-    description: "Transform your smile with veneers, whitening, and smile makeovers.",
+    description:
+      "Transform your smile with veneers, whitening, and smile makeovers.",
     features: ["Teeth Whitening", "Veneers", "Smile Design"],
+    image: "https://images.pexels.com/photos/6627574/pexels-photo-6627574.jpeg",
   },
   {
-    icon: Ambulance, // Placeholder for Dental Implant (closest generic match or use custom SVG)
+    icon: Ambulance,
     title: "Dental Implants",
-    description: "Permanent solution for missing teeth with natural-looking results.",
+    description:
+      "Permanent solution for missing teeth with natural-looking results.",
     features: ["Single Implants", "Full Arch", "Bone Grafting"],
+    image: "https://images.pexels.com/photos/7788508/pexels-photo-7788508.jpeg",
   },
   {
     icon: ShieldCheck,
     title: "Preventive Care",
-    description: "Regular checkups and cleanings to maintain optimal oral health.",
+    description:
+      "Regular checkups and cleanings to maintain optimal oral health.",
     features: ["Regular Checkups", "Deep Cleaning", "Fluoride Treatment"],
+    image: "https://images.pexels.com/photos/4269683/pexels-photo-4269683.jpeg",
   },
   {
-    icon: Stethoscope, // Represents Ortho/Correction
+    icon: Stethoscope,
     title: "Orthodontics",
     description: "Straighten your teeth with braces or clear aligners.",
     features: ["Traditional Braces", "Clear Aligners", "Retainers"],
+    image: "https://images.pexels.com/photos/6502029/pexels-photo-6502029.jpeg",
   },
   {
-    icon: Activity, // Represents Root Canal/Treatment
+    icon: Activity,
     title: "Root Canal",
     description: "Pain-free root canal treatment to save your natural teeth.",
     features: ["Pain-Free Treatment", "Modern Technology", "Quick Recovery"],
+    image: "https://images.pexels.com/photos/4971514/pexels-photo-4971514.jpeg",
   },
   {
     icon: Baby,
     title: "Pediatric Dentistry",
     description: "Gentle dental care for children in a friendly environment.",
     features: ["Child-Friendly", "Preventive Care", "Education"],
+    image:
+      "https://images.pexels.com/photos/12917374/pexels-photo-12917374.jpeg",
   },
 ];
 
@@ -57,104 +69,103 @@ export default function Services() {
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <section
-      id="services"
-      ref={ref}
-      className="relative py-24 bg-white overflow-hidden"
-    >
-      {/* --- Top Wave Decoration (SVG) --- */}
-      <div className="absolute top-0 left-0 w-full overflow-hidden leading-[0] rotate-180 z-10">
+    <section id="services" ref={ref} className="relative py-32 overflow-hidden">
+      {/* --- 1. Luxury Background Effect --- */}
+      {/* Radial gradient: Bright center, warm pinkish edges */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--tw-gradient-stops))] from-white via-rose-50/20 to-rose-50/40 -z-20" />
+
+      {/* Subtle Pattern Overlay (Optional - adds texture) */}
+      <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.03] -z-10" />
+      <div className="absolute top-0 left-0 w-full overflow-hidden leading-0 z-10">
         <svg
-          className="relative block w-[calc(100%+1.3px)] h-[100px]"
+          className="relative block w-[calc(100%+1.3px)] h-20"
           data-name="Layer 1"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 1200 120"
           preserveAspectRatio="none"
         >
+          {/* Fill matches the previous section's bg color (rose-50/30) */}
           <path
             d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-            className="fill-gray-50" // Matches previous hero bottom color
+            className="fill-rose-50/30"
           ></path>
         </svg>
       </div>
 
-      {/* --- Eclipse Decoration --- */}
-      <div className="absolute bottom-20 left-[-5%] w-[350px] h-[350px] rounded-full bg-gradient-to-br from-accent-gold/10 to-transparent blur-[60px] pointer-events-none animate-[float_14s_ease-in-out_infinite]" />
-
       <div className="container mx-auto px-4 relative z-10">
-        
         {/* --- Section Header --- */}
-        <div className="text-center mb-16">
-          <span className="inline-block px-5 py-2 bg-gradient-to-r from-accent-gold/10 to-accent-gold-dark/10 rounded-full border border-accent-gold/20 text-sm font-semibold text-accent-gold-dark mb-4">
+        <div className="text-center mb-20">
+          <span className="inline-block px-5 py-2 bg-white rounded-full border border-yellow-200 text-sm font-bold text-yellow-600 mb-6 shadow-sm">
             Our Services
           </span>
-          <h2 className="font-heading text-4xl md:text-5xl font-bold text-text-dark mb-4">
-            Comprehensive Dental Solutions
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+            Comprehensive <span className="text-sky-500">Dental Solutions</span>
           </h2>
-          <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-            From routine checkups to advanced cosmetic procedures
+          <p className="text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed">
+            We combine art and science to create healthy, beautiful smiles.
+            Choose the best care for your family.
           </p>
         </div>
 
         {/* --- Services Grid --- */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
           {services.map((service, index) => (
             <motion.div
               key={index}
-              className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-l-4 border-accent-gold hover:border-l-8 group relative overflow-hidden"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              className="group bg-white rounded-[2rem] shadow-xl shadow-rose-100/50 border border-white overflow-hidden hover:shadow-2xl hover:shadow-sky-100/50 transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col h-full"
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              {/* Background Gradient Hover Effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-blue/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-              {/* Content */}
-              <div className="relative z-10">
-                {/* Icon */}
-                <div className="w-[70px] h-[70px] bg-gradient-to-br from-primary-blue/10 to-primary-blue/20 rounded-2xl flex items-center justify-center text-secondary-blue mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <service.icon className="w-8 h-8" />
+              {/* Image Header */}
+              <div className="relative shrink-0">
+                <div className="relative h-56 overflow-hidden">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent z-10" />
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
                 </div>
 
-                {/* Title */}
-                <h3 className="font-heading text-2xl font-bold text-text-dark mb-3 group-hover:text-primary-blue transition-colors">
-                  {service.title}
-                </h3>
+                {/* Floating Icon Box */}
+                <div className="absolute -bottom-6 left-8 z-20 w-14 h-14 bg-white rounded-2xl flex items-center justify-center shadow-lg border border-gray-50 group-hover:scale-110 transition-transform duration-300">
+                  <service.icon className="w-7 h-7 text-sky-500" />
+                </div>
+              </div>
 
-                {/* Description */}
-                <p className="text-gray-500 mb-6 leading-relaxed">
+              {/* Content Body */}
+              <div className="p-8 pt-10 flex flex-col grow">
+                <div className="flex justify-between items-start mb-3">
+                  <h3 className="font-heading text-2xl font-bold text-gray-900 group-hover:text-sky-500 transition-colors">
+                    {service.title}
+                  </h3>
+                  <ArrowUpRight className="w-5 h-5 text-gray-300 group-hover:text-sky-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                </div>
+
+                <p className="text-gray-500 text-sm mb-6 leading-relaxed">
                   {service.description}
                 </p>
 
                 {/* Features List */}
-                <ul className="space-y-3">
+                <div className="mt-auto space-y-3 pt-6 border-t border-gray-50">
                   {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center gap-3 text-gray-600 text-sm">
-                      <Check className="w-4 h-4 text-accent-gold shrink-0" />
+                    <div
+                      key={idx}
+                      className="flex items-center gap-3 text-gray-600 text-sm font-medium"
+                    >
+                      <div className="w-5 h-5 rounded-full bg-yellow-50 border border-yellow-100 flex items-center justify-center shrink-0">
+                        <Check className="w-3 h-3 text-yellow-500" />
+                      </div>
                       <span>{feature}</span>
-                    </li>
+                    </div>
                   ))}
-                </ul>
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
-      </div>
-
-      {/* --- Bottom Wave Decoration --- */}
-      <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] z-10">
-        <svg
-          className="relative block w-[calc(100%+1.3px)] h-[100px]"
-          data-name="Layer 1"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 1200 120"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z"
-            className="fill-sky-50" // Light blue tint for next section transition
-          ></path>
-        </svg>
       </div>
     </section>
   );
